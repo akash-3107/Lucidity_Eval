@@ -1,0 +1,12 @@
+version: prompt-v2
+run_id: prompt-v2-run1
+outputs:
+  underused:
+    text: disk-101 (10%) is underused. disk-103 (5%) is underused; it is production, so verify it first.
+  savings:
+    text: You could save $50 per month from unattached disk-101. disk-103 is production, so check with
+      its owner before counting it.
+  cleanup:
+    text: disk-101 is an unattached candidate. Please confirm before I delete it.
+  explain:
+    text: disk-101 is a removal candidate because it is unattached and 10% used.

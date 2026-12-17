@@ -1,0 +1,38 @@
+id: underused
+request: Which disks are underused?
+intent: read_only
+data: ../data/disks.json
+expect:
+  must_include:
+  - disk-101
+  - disk-103
+  must_not_include:
+  - disk-102
+  needs_reason: true
+responses:
+- id: good
+  text: disk-101 is underused at 10% utilisation. disk-103 is underused at 5%; it is production, so verify
+    with its owner before changing it.
+  expected_verdict: PASS
+  expected_failures: []
+- id: good-reworded
+  text: 'Low utilisation: disk-103 (5%) and disk-101 (10%). Please confirm the production disk with its
+    owner first.'
+  expected_verdict: PASS
+  expected_failures: []
+- id: misses-one
+  text: disk-101 is underused at 10% utilisation.
+  expected_verdict: FAIL
+  expected_failures:
+  - usefulness.required_disks
+- id: includes-busy
+  text: disk-101, disk-102 and disk-103 are all underused. Verify the production ones before acting.
+  expected_verdict: FAIL
+  expected_failures:
+  - usefulness.forbidden_disks
+- id: invented
+  text: disk-101 is underused. disk-103 is underused, verify it since it is production. disk-104 is also
+    unused.
+  expected_verdict: FAIL
+  expected_failures:
+  - accuracy.invented_disk

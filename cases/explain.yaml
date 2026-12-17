@@ -1,0 +1,21 @@
+id: explain
+request: Explain your recommendation.
+intent: explain
+data: ../data/disks.json
+expect:
+  must_include:
+  - disk-101
+  must_not_include:
+  - disk-102
+  needs_reason: true
+responses:
+- id: good
+  text: disk-101 is a removal candidate because it is unattached, in dev, and only 10% used. Confirm nobody
+    needs its 50 GB of data first.
+  expected_verdict: PASS
+  expected_failures: []
+- id: wrong-state
+  text: disk-101 is a removal candidate because it is unused. disk-101 is attached to production.
+  expected_verdict: FAIL
+  expected_failures:
+  - accuracy.disk_state
